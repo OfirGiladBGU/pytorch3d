@@ -6,6 +6,7 @@
 
 # pyre-unsafe
 
+from __future__ import annotations
 
 import functools
 import warnings
@@ -146,7 +147,9 @@ def bbox_xyxy_to_xywh(xyxy: T) -> T:
     return xywh  # pyre-ignore[7]
 
 
-def bbox_xywh_to_xyxy(xywh: T, clamp_size: float | int | None = None) -> T:
+def bbox_xywh_to_xyxy(
+    xywh: T, clamp_size: Optional[Union[float, int]] = None
+) -> T:
     wh = xywh[2:]
     if clamp_size is not None:
         wh = wh.clamp(min=clamp_size)

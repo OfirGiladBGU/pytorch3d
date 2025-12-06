@@ -6,6 +6,8 @@
 
 # pyre-unsafe
 
+from __future__ import annotations
+
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
@@ -51,8 +53,8 @@ from pytorch3d.renderer.cameras import CamerasBase, PerspectiveCameras
 from pytorch3d.structures.meshes import join_meshes_as_batch, Meshes
 from pytorch3d.structures.pointclouds import join_pointclouds_as_batch, Pointclouds
 
-FrameAnnotationT = types.FrameAnnotation | orm_types.SqlFrameAnnotation
-SequenceAnnotationT = types.SequenceAnnotation | orm_types.SqlSequenceAnnotation
+FrameAnnotationT = Union[types.FrameAnnotation, orm_types.SqlFrameAnnotation]
+SequenceAnnotationT = Union[types.SequenceAnnotation, orm_types.SqlSequenceAnnotation]
 
 
 @dataclass
@@ -594,10 +596,10 @@ class GenericFrameDataBuilder(FrameDataBuilderBase[FrameDataSubtype], ABC):
         dataset_root = self.dataset_root
         mask_annotation = frame_annotation.mask
         depth_annotation = frame_annotation.depth
-        image_path: str | None = None
-        mask_path: str | None = None
-        depth_path: str | None = None
-        pcl_path: str | None = None
+        image_path: Optional[str] = None
+        mask_path: Optional[str] = None
+        depth_path: Optional[str] = None
+        pcl_path: Optional[str] = None
         if dataset_root is not None:  # set all paths even if we won’t load blobs
             if frame_annotation.image.path is not None:
                 image_path = os.path.join(dataset_root, frame_annotation.image.path)
@@ -615,8 +617,8 @@ class GenericFrameDataBuilder(FrameDataBuilderBase[FrameDataSubtype], ABC):
                 pcl_path = os.path.join(dataset_root, point_cloud.path)
                 frame_data.sequence_point_cloud_path = pcl_path
 
-        fg_mask_np: np.ndarray | None = None
-        bbox_xywh: tuple[float, float, float, float] | None = None
+        fg_mask_np: Optional[np.ndarray] = None
+        bbox_xywh: Optional[Tuple[float, float, float, float]] = None
 
         if mask_annotation is not None:
             if load_blobs and self.load_masks and mask_path:

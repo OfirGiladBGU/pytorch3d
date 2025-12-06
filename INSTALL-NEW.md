@@ -1,0 +1,16 @@
+# Building working env using Conda
+
+The runtime dependencies can be installed by running:
+```
+conda create -n pytorch3d python=3.9
+conda activate pytorch3d
+conda install pytorch torchvision pytorch-cuda -c pytorch -c nvidia
+conda install -c iopath iopath
+```
+
+Make sure Visual Sudio 2022 is installed with "Desktop development with C++"
+(tested version: Visual Sudio Community 2022 -> 17.14.21)
+```
+cd pytorch3d
+python build_with_torch.py install
+```
