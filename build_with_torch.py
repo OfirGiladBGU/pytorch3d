@@ -23,10 +23,36 @@ def build_with_torch(setup_args=None):
         print(f"✓ CUDA available: {torch.cuda.is_available()}")
         if torch.cuda.is_available():
             print(f"✓ CUDA version: {torch.version.cuda}")
+            major, minor = torch.cuda.get_device_capability(0)
+            print(f"✓ Device capability: sm{major}{minor}")
     except ImportError as e:
         print(f"✗ Error: PyTorch is not installed!")
         print(f"  Please install PyTorch first: pip install torch")
         raise
+
+    # Prepare environment for CUDA build
+    print("\n" + "="*60)
+    print("Preparing environment for CUDA build...")
+    print("="*60 + "\n")
+
+    import shutil
+    cuda_home = os.environ.get("CUDA_HOME")
+    if not cuda_home:
+        if os.path.isdir("/usr/local/cuda"):
+            os.environ["CUDA_HOME"] = "/usr/local/cuda"
+            cuda_home = "/usr/local/cuda"
+    print(f"CUDA_HOME: {cuda_home}")
+
+    # Set arch list from device capability
+    try:
+        import torch
+        if torch.cuda.is_available():
+            major, minor = torch.cuda.get_device_capability(0)
+            os.environ.setdefault("TORCH_CUDA_ARCH_LIST", f"{major}{minor}")
+            os.environ["FORCE_CUDA"] = "1"
+            print(f"TORCH_CUDA_ARCH_LIST: {os.environ['TORCH_CUDA_ARCH_LIST']}")
+    except Exception:
+        pass
 
     # Execute setup.py code directly
     print("\n" + "="*60)
