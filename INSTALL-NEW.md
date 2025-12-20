@@ -1,5 +1,7 @@
 # Building working env using Conda
 
+## Installing
+
 <!-- The runtime dependencies can be installed by running:
 ```
 conda create -n pytorch3d python=3.9
@@ -21,8 +23,19 @@ conda create -n pytorch3d python=3.9
 conda activate pytorch3d
 pip install torch==2.7.1 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
 conda install -c iopath iopath
+```
+
+And then:
+```
 python build_with_torch.py install
 ```
+
+**For RTX 6000 Ada (compute capability 8.9)**, use the following script instead:
+```
+python build_with_torch_6000.py install
+```
+
+## Testing
 
 Test installation by running:
 ```
