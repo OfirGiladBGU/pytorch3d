@@ -25,14 +25,19 @@ pip install torch==2.7.1 torchvision torchaudio --index-url https://download.pyt
 conda install -c iopath iopath
 ```
 
-And then:
+<!-- And then:
 ```
 python build_with_torch.py install
+``` -->
+
+And then:
+```
+./build.sh
 ```
 
 **For RTX 6000 Ada (compute capability 8.9)**, use the following script instead:
 ```
-python build_with_torch_6000.py install
+./build_6000.sh
 ```
 
 ## Testing
