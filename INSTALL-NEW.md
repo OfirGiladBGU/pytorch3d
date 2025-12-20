@@ -24,7 +24,7 @@ conda install -c iopath iopath
 python build_with_torch.py install
 ```
 
-Test installtion by tunning:
+Test installation by running:
 ```
 python verify_gpu.py
 ```
