@@ -30,19 +30,19 @@ conda install -c iopath iopath
 python build_with_torch.py install
 ``` -->
 
-And then:
+And then building the lib:
 ```
-./build.sh
+./build_2080.sh  # Or ./build_6000.sh
 ```
-
-**For RTX 6000 Ada (compute capability 8.9)**, use the following script instead:
-```
-./build_6000.sh
-```
+See: [INSTALL-BUILD.md](INSTALL-BUILD.md)
 
 ## Testing
 
 Test installation by running:
 ```
 python verify_gpu.py
+```
+Or for non symbolic install:
+```
+./verify_gpu_fresh.sh
 ```

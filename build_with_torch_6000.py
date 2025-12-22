@@ -43,16 +43,21 @@ def build_with_torch(setup_args=None):
             cuda_home = "/usr/local/cuda"
     print(f"CUDA_HOME: {cuda_home}")
 
-    # Set arch list from device capability
+    # Set arch list from device capability (preserve if already set by shell)
+    arch_list_set_externally = "TORCH_CUDA_ARCH_LIST" in os.environ
     try:
         import torch
         if torch.cuda.is_available():
             major, minor = torch.cuda.get_device_capability(0)
             # Format: "8.9" for Ada (RTX 6000), "8.0" for Ampere, etc.
             arch_str = f"{major}.{minor}"
-            os.environ.setdefault("TORCH_CUDA_ARCH_LIST", arch_str)
+            if not arch_list_set_externally:
+                os.environ["TORCH_CUDA_ARCH_LIST"] = arch_str
             os.environ["FORCE_CUDA"] = "1"
-            print(f"TORCH_CUDA_ARCH_LIST: {os.environ['TORCH_CUDA_ARCH_LIST']}")
+            current_arch = os.environ.get('TORCH_CUDA_ARCH_LIST', 'not set')
+            print(f"TORCH_CUDA_ARCH_LIST: {current_arch}" + 
+                  (" (from shell)" if arch_list_set_externally else " (auto-detected)"))
+            print(f"FORCE_CUDA: 1")
     except Exception as e:
         print(f"Warning: Could not auto-detect CUDA arch: {e}")
         print(f"         Will use PyTorch defaults (may fail on Ada GPUs)")
